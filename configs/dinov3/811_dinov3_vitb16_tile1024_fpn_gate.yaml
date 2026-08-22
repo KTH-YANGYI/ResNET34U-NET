@@ -1,0 +1,100 @@
+name: 811_dinov3_vitb16_tile1024_fpn_gate_s20260515
+version: "2026-05-29"
+canonical: false
+description: >
+  Separated DINOv3 tile experiment. It trains on high-resolution tiles and
+  validates by stitching tile predictions back to the original sample size.
+  It is intentionally kept outside the original UNet registry and M0-M21
+  architecture comparison outputs.
+
+common:
+  seed: 20260515
+  samples_path: manifests/samples.csv
+  device: auto
+  amp: true
+  use_imagenet_normalize: true
+  allow_tf32: true
+  cudnn_benchmark: true
+
+stage2:
+  model_name: 811_dinov3_vitb16_tile1024_fpn_gate
+  model_variant: dinov3_vitb16_tile1024_fpn_gate
+  stage1_checkpoint: ""
+  image_size: native
+  ddp: true
+  ddp_backend: nccl
+  ddp_find_unused_parameters: false
+
+  tile_size: 1024
+  tile_overlap: 256
+  tile_blend_mode: cosine
+  tile_blend_min_weight: 0.05
+  tile_min_positive_pixels: 1
+  tile_train_include_all_defect_tiles: true
+  tile_empty_defect_ratio: 1.0
+  tile_normal_ratio: 1.0
+  tile_max_tiles_per_image: 0
+  tile_batch_size: 4
+  tile_eval_batch_size: 2
+  tile_cache_images: false
+  num_workers: 8
+  epochs: 30
+
+  dinov3_backend: torch_hub
+  dinov3_repo: external/dinov3
+  dinov3_source: local
+  dinov3_model_name: dinov3_vitb16
+  dinov3_direct_backbone: true
+  dinov3_require_weights: true
+  dinov3_weights: ${DINOV3_WEIGHTS}
+  dinov3_patch_size: 16
+  dinov3_feature_dim: 768
+  dinov3_feature_layers: [2, 5, 8, 11]
+  dinov3_freeze_backbone: true
+  dinov3_decoder: fpn
+  dinov3_decoder_channels: 256
+  dinov3_dropout: 0.10
+  dinov3_image_gate: true
+  dinov3_apply_gate_to_mask: false
+  dinov3_image_gate_loss_weight: 0.25
+  dinov3_image_pos_weight: 1.0
+
+  encoder_lr: 5.0e-6
+  decoder_lr: 1.0e-4
+  weight_decay: 2.0e-4
+  lr_factor: 0.5
+  lr_patience: 3
+  min_lr: 1.0e-7
+  early_stop_patience: 10
+  early_stop_min_delta: 0.0
+
+  bce_weight: 0.5
+  dice_weight: 0.5
+  pos_weight: 12.0
+  normal_fp_loss_weight: 0.75
+  normal_fp_topk_ratio: 0.02
+
+  augment_enable: true
+  augment_hflip_p: 0.5
+  augment_vflip_p: 0.5
+  augment_rotate_deg: 5
+  augment_brightness: 0.10
+  augment_contrast: 0.10
+  augment_gamma: 0.0
+  augment_noise_std: 0.015
+  augment_blur_p: 0.0
+
+  train_eval_postprocess_search: true
+  threshold_grid_start: 0.50
+  threshold_grid_end: 0.98
+  threshold_grid_step: 0.02
+  min_area_grid: [0, 24, 48, 96, 192]
+  target_normal_fpr: 0.10
+  lambda_fpr_penalty: 2.0
+  include_auprc: false
+
+  random_normal_k_factor: 1.0
+  use_hard_normal_replay: false
+  stage2_hard_normal_ratio: 0.0
+
+  save_dir: outputs/experiments/811_fixed_split/dinov3_crack/811_dinov3_vitb16_tile1024_fpn_gate_s20260515/stage2

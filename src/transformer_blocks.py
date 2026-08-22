@@ -114,6 +114,83 @@ class SkipAttentionGate(nn.Module):
         return skip * (1.0 + self.gamma * (attention - 1.0))
 
 
+class SkipCrossAttentionGate(nn.Module):
+    def __init__(
+        self,
+        skip_channels,
+        gate_channels,
+        attn_channels=None,
+        num_heads=4,
+        dropout=0.1,
+        query_sr_ratio=1,
+        kv_sr_ratio=1,
+        gamma_init=0.0,
+    ):
+        super().__init__()
+        skip_channels = int(skip_channels)
+        gate_channels = int(gate_channels)
+        num_heads = int(num_heads)
+        if attn_channels is None:
+            attn_channels = min(skip_channels, gate_channels)
+        attn_channels = int(attn_channels)
+        if attn_channels % num_heads != 0:
+            raise ValueError("attn_channels must be divisible by num_heads")
+
+        self.query_sr_ratio = max(1, int(query_sr_ratio))
+        self.kv_sr_ratio = max(1, int(kv_sr_ratio))
+        self.skip_proj = nn.Conv2d(skip_channels, attn_channels, kernel_size=1, bias=False)
+        self.gate_proj = nn.Conv2d(gate_channels, attn_channels, kernel_size=1, bias=False)
+        self.skip_pos = nn.Conv2d(attn_channels, attn_channels, kernel_size=3, padding=1, groups=attn_channels)
+        self.gate_pos = nn.Conv2d(attn_channels, attn_channels, kernel_size=3, padding=1, groups=attn_channels)
+        self.q_norm = nn.LayerNorm(attn_channels)
+        self.kv_norm = nn.LayerNorm(attn_channels)
+        self.attn = nn.MultiheadAttention(
+            embed_dim=attn_channels,
+            num_heads=num_heads,
+            dropout=float(dropout),
+            batch_first=True,
+        )
+        self.out_norm = nn.LayerNorm(attn_channels)
+        self.psi = nn.Sequential(
+            nn.Conv2d(attn_channels, skip_channels, kernel_size=1),
+            nn.Sigmoid(),
+        )
+        self.gamma = nn.Parameter(torch.tensor(float(gamma_init)))
+
+    @staticmethod
+    def _spatial_reduce(x, ratio):
+        ratio = max(1, int(ratio))
+        if ratio <= 1:
+            return x
+        h, w = x.shape[-2:]
+        target_h = max(1, (h + ratio - 1) // ratio)
+        target_w = max(1, (w + ratio - 1) // ratio)
+        return F.adaptive_avg_pool2d(x, output_size=(target_h, target_w))
+
+    def forward(self, skip, gate):
+        q_map = self.skip_proj(skip)
+        q_map = self._spatial_reduce(q_map, self.query_sr_ratio)
+        q_map = q_map + self.skip_pos(q_map)
+
+        kv_map = self.gate_proj(gate)
+        kv_map = self._spatial_reduce(kv_map, self.kv_sr_ratio)
+        kv_map = kv_map + self.gate_pos(kv_map)
+
+        b, c, qh, qw = q_map.shape
+        q = q_map.flatten(2).transpose(1, 2)
+        q = self.q_norm(q)
+        kv = kv_map.flatten(2).transpose(1, 2)
+        kv = self.kv_norm(kv)
+
+        out, _ = self.attn(q, kv, kv, need_weights=False)
+        out = self.out_norm(out)
+        out_map = out.transpose(1, 2).contiguous().reshape(b, c, qh, qw)
+        attention = self.psi(out_map)
+        if attention.shape[-2:] != skip.shape[-2:]:
+            attention = F.interpolate(attention, size=skip.shape[-2:], mode="bilinear", align_corners=False)
+        return skip * (1.0 + self.gamma * (attention - 1.0))
+
+
 class PrototypeCrossAttention(nn.Module):
     def __init__(self, pos_prototypes, neg_prototypes, channels=512, num_heads=8, dropout=0.1):
         super().__init__()

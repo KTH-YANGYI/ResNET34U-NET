@@ -1,5 +1,38 @@
 # UNET Two-Stage
 
+## Workspace Map
+
+The active code paths are intentionally kept stable:
+
+```text
+src/        core Python packages for UNet, DINO, losses, metrics, datasets
+scripts/    training, inference, evaluation, and server launch scripts
+configs/    canonical, experiment, and DINO config files
+manifests/  generated dataset and patch manifests
+outputs/    local generated artifacts; only the directory README is versioned
+multi_seed/ curated 16-model x 3-seed experiment handoff
+```
+
+The workspace is now organized with navigation folders:
+
+```text
+segmentation/unet/      UNet task notes and entry points
+segmentation/dino/      DINO segmentation notes and entry points
+segmentation/shared/    shared datasets, metrics, post-processing, geometry notes
+tools/                  versioned utilities such as the video inference workflow
+archive/                historical snapshots and frozen reference material
+```
+
+For quick orientation:
+
+- Full Chinese file guide: `项目文件总说明.md`
+- UNet workflow: `segmentation/unet/README.md`
+- DINO workflow: `segmentation/dino/README.md`
+- Shared post-processing and geometry: `segmentation/shared/README.md`
+- Standalone tools: `tools/README.md`
+- Output package guide: `outputs/README.md`
+- Multi-seed results and handoff notes: `multi_seed/README.md`
+
 Two-stage defect segmentation pipeline:
 
 1. Stage1 trains a patch-level model on cropped positive and negative patches.
@@ -21,18 +54,25 @@ current commands point to it, and future experiment configs should use
 Stage2 architecture is selected with `stage2.model_variant`; the canonical
 baseline uses `resnet34_unet_baseline`.
 
-The completed 2026-05-11 four-experiment attention comparison is frozen under
-`old_dataset_experiments_20260509_20260511/` and is also summarized as an
-experiment set manifest at `experiment_sets/attention_20260511.yaml`. It is no
-longer an active training entry.
+The curated fixed-split multi-seed comparison is under `multi_seed/`. It covers
+16 model variants and three seeds (48 completed runs). By the official
+single-run validation `stage2_score`, the selected run is:
 
-The planned decoder self-attention ablation is kept separate at
-`configs/experiments/self_attention_d4d3.yaml` and summarized by
-`experiment_sets/self_attention_20260515.yaml`.
+```text
+811_m8_tbn_selfattn_d4d3_s20260612
+```
 
-The prototype cross-attention ablation is kept at
-`configs/experiments/prototype_cross_attention.yaml`. It requires a prototype
-bank built from the canonical Stage1 checkpoint before Stage2 training.
+Its checkpoint is kept in the local handoff package but excluded from ordinary
+Git history; `multi_seed/SHA256SUMS.txt` records its checksum. M16 remains the
+earlier single-seed/video-deployment selection, which is a different comparison
+scope and should not be described as the multi-seed winner.
+
+Complete generated outputs remain local under `outputs/`. DINO experiments are
+kept separate from the UNet comparison:
+
+```text
+outputs/experiments/811_fixed_split/dinov3_crack/
+```
 
 ## Environment
 
@@ -40,12 +80,26 @@ Recommended setup:
 
 - Python `3.10+`
 - CUDA GPU
+- FFmpeg CLI only for video inference workflows.
 
 Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
+
+`requirements.txt` is mainly for local development and smoke tests. On Alvis,
+use the server module stack instead of installing GPU packages manually:
+
+```bash
+module purge
+module load PyTorch-bundle
+module load FFmpeg/7.1.2-GCCcore-14.3.0
+```
+
+`PyTorch-bundle` is preferred on Alvis because the M16 ResNet50 model requires
+`torchvision`. The video workflow uses `ffmpeg` / `ffprobe` CLI pipes and does
+not require Python `cv2`.
 
 If you use `conda`:
 
@@ -54,6 +108,30 @@ conda create -n unet_two_stage python=3.10 -y
 conda activate unet_two_stage
 pip install -r requirements.txt
 ```
+
+## Maintained Entrypoints
+
+The shell launchers have been cleaned up. The maintained entrypoints are:
+
+| File | Purpose |
+| --- | --- |
+| `scripts/train_pipeline.sh` | Generic UNet prepare / Stage1 / Stage2 / holdout wrapper. |
+| `scripts/run_811_experiment_plan.sh` | Main 811 fixed-split UNet experiment plan. |
+| `scripts/run_811_m1_m16_multiseed.sh` | Re-run the 16-model x 3-seed comparison. |
+| `scripts/submit_811_m1_m16_multiseed.sh` | Submit the multi-seed comparison to Slurm. |
+| `scripts/run_811_next_round_m18_m21.sh` | Current M18-M21 next-round UNet queue with preflight and OOM retry. |
+| `scripts/run_dinov3_tile_batch_tune_811.sh` | DINO tile batch probe and training workflow. |
+| `scripts/alvis_probe.sh` | Alvis environment and GPU diagnostic script. |
+| `scripts/alvis_train_a100.sbatch` | Single-node 4x A100fat Slurm template. |
+
+For a complete Chinese description of each project file, see:
+
+```text
+项目文件总说明.md
+```
+
+Generated outputs and checkpoints are intentionally not versioned. The
+`multi_seed/` directory is the small, reviewable GitHub-facing results package.
 
 ## Project Assumptions
 
@@ -171,6 +249,12 @@ Default Stage1 save directory from `configs/canonical_baseline.yaml`:
 outputs/experiments/canonical_baseline/stage1/
 ```
 
+The 811 fixed-split experiment plan writes its Stage1 selection runs under:
+
+```text
+outputs/experiments/811_fixed_split/phase1_baseline_selection/
+```
+
 ### 4. Train Stage2
 
 ```bash
@@ -186,6 +270,12 @@ Default Stage2 save directory from `configs/canonical_baseline.yaml`:
 
 ```text
 outputs/experiments/canonical_baseline/stage2/
+```
+
+The 811 fixed-split architecture comparison writes M0-M6 outputs under:
+
+```text
+outputs/experiments/811_fixed_split/phase2_architecture_full_single_seed/
 ```
 
 By default, `train_stage2.py` also runs validation export automatically after training because `auto_evaluate_after_train: true` in `configs/canonical_baseline.yaml`.
@@ -267,8 +357,14 @@ bash scripts/train_pipeline.sh \
 
 Alvis uses Slurm and software modules. The maintained Slurm templates call
 `scripts/train_pipeline.sh`, which defaults to the canonical baseline.
-`scripts/alvis_train_a100.sbatch` requests 4 A100 GPUs and exposes them as
-`CUDA_VISIBLE_DEVICES=0,1,2,3`.
+`scripts/alvis_train_a100.sbatch` is the single maintained Slurm template and
+requests one node with 4x `A100fat` GPUs.
+Pass the allocation explicitly instead of committing a personal project ID:
+
+```bash
+sbatch --account=<NAISS_PROJECT> scripts/alvis_train_a100.sbatch
+```
+
 Find a CUDA PyTorch module on Alvis:
 
 ```bash
@@ -276,6 +372,71 @@ module spider PyTorch-bundle
 ```
 
 Then load the selected module inside your Slurm job before running the Stage1, Stage2, and holdout commands.
+
+On Alvis, use Slurm or an allocated compute node for GPU work, do not run GPU
+training on the login node, and do not overwrite completed experiment outputs.
+
+### DINO Tile Training
+
+The DINO tile workflow is separate from the original UNet architecture
+comparison:
+
+```bash
+export DINOV3_WEIGHTS=/path/to/dinov3_vitb16_pretrain_lvd1689m.safetensors
+bash scripts/run_dinov3_tile_batch_tune_811.sh
+```
+
+It also requires the official DINOv3 source at `external/dinov3/`; neither that
+external checkout nor its pretrained weights are stored in Git. On Alvis, set
+`DINO_PYTORCH_MODULE` if the launcher's recorded default module is unavailable.
+See `segmentation/dino/README.md` for the preparation checklist.
+
+Default config:
+
+```text
+configs/dinov3/811_dinov3_vitb16_tile1024_fpn_gate.yaml
+```
+
+Expected output root:
+
+```text
+outputs/experiments/811_fixed_split/dinov3_crack/
+```
+
+### Video Inference With M16
+
+The server-side video workflow lives in:
+
+```text
+tools/realtime_video_crack_workflow/
+```
+
+It loads the existing M16 best checkpoint, reads/writes video through FFmpeg,
+outputs `overlay.mp4`, per-frame crack geometry CSV, latest preview images, and
+optional alarm frames.
+
+Example:
+
+```bash
+bash tools/realtime_video_crack_workflow/submit_video_inference.sh \
+  --video /path/to/input.mp4 \
+  --run-name demo_m16_video \
+  --account <NAISS_PROJECT> \
+  --mm-per-px 0.022817
+```
+
+Outputs are written under:
+
+```text
+outputs/video_inference/<run_name>/
+```
+
+### Local Scale Calibration Package
+
+The local workspace may contain `tools/scale_calibration_tool_m16_selected/`, a
+browser-based two-point calibration package with selected image assets. The
+package is excluded from Git because those assets are delivery artifacts, so it
+is not part of a fresh GitHub checkout.
 
 ### 5. Export validation results manually (optional)
 
@@ -349,4 +510,31 @@ outputs/experiments/canonical_baseline/
       |- holdout_metrics.json
       |- holdout_per_image.csv
       `- holdout_group_metrics.csv
+```
+
+Important current result locations:
+
+```text
+multi_seed/
+|- README.md
+|- SHA256SUMS.txt
+|- experiment_results/
+|  |- results_summary.csv
+|  |- summary_zh.md
+|  |- configs/
+|  `- 811_m8_tbn_selfattn_d4d3_s20260612/stage2/
+`- reproduction_code/scripts/
+
+# Local-only generated artifacts:
+outputs/experiments/811_fixed_split/
+outputs/video_inference/
+|- input_clips/
+`- <run_name>/
+   |- overlay.mp4
+   |- frame_metrics.csv
+   |- alarm_frames.csv
+   |- latest_overlay.jpg
+   |- latest_alarm.jpg
+   |- progress.log
+   `- run_info.json
 ```

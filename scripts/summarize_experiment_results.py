@@ -17,6 +17,16 @@ VARIANT_LABELS = {
     "skipgate_d4d3": "M4 skip attention gate d4+d3",
     "selfattn_d4d3": "M5 decoder self-attention d4+d3",
     "tbn_d1_hnproto": "M6 prototype cross-attention",
+    "skipgate_d4d3d2": "M7 skip attention gate d4+d3+d2",
+    "skipxattn_d4d3d2": "M10 skip cross-attention d4+d3+d2",
+    "skipxattn_d4d3": "M11 skip cross-attention d4+d3",
+    "skipgate_context_d4d3d2": "M12 skip gate + multi-scale context",
+    "skipgate_context_aux_d4d3d2": "M13 skip gate + multi-scale context + auxiliary heads",
+    "skipgate_aux_d4d3d2": "M14/M15 skip gate + auxiliary heads",
+    "resnet50_skipgate_d4d3d2": "M16 ResNet50 skip gate d4+d3+d2",
+    "resnet50_skipgate_context_d4d3d2": "M20 ResNet50 skip gate + context",
+    "resnet50_skipgate_aux_d4d3d2": "M21 ResNet50 skip gate + auxiliary heads",
+    "resnext50_skipgate_d4d3d2": "M17 ResNeXt50 skip gate d4+d3+d2",
 }
 
 
@@ -31,6 +41,19 @@ RUN_NAME_LABELS = {
     "m4_skip_d4d3": "M4 skip attention gate d4+d3",
     "m5_selfattn_d4d3": "M5 decoder self-attention d4+d3",
     "m6_hnproto": "M6 prototype cross-attention",
+    "m7_skipgate_d4d3d2": "M7 skip attention gate d4+d3+d2",
+    "m10_skipxattn_d4d3d2": "M10 skip cross-attention d4+d3+d2",
+    "m11_skipxattn_d4d3": "M11 skip cross-attention d4+d3",
+    "m12_skipgate_context_d4d3d2": "M12 skip gate d4+d3+d2 + ASPP context",
+    "m13_skipgate_context_aux_d4d3d2": "M13 M12 + deep supervision/boundary aux",
+    "m14_skipgate_aux_d4d3d2": "M14 skip gate d4+d3+d2 + deep supervision",
+    "m15_skipgate_aux_boundary_d4d3d2": "M15 M14 + boundary aux + stronger regularization",
+    "m16_resnet50_skipgate_d4d3d2": "M16 ResNet50 skip gate d4+d3+d2",
+    "m17_resnext50_skipgate_d4d3d2": "M17 ResNeXt50 skip gate d4+d3+d2",
+    "m18_resnet50_postsearch_d4d3d2": "M18 M16 + train-time postprocess search",
+    "m19_resnet50_fpcal_d4d3d2": "M19 M16 + stronger FP calibration",
+    "m20_resnet50_context_d4d3d2": "M20 ResNet50 skip gate + context",
+    "m21_resnet50_aux_d4d3d2": "M21 ResNet50 skip gate + auxiliary heads",
 }
 
 
@@ -84,7 +107,7 @@ def infer_status(stage2_dir):
     return "未开始"
 
 
-def summarize_run(run_dir):
+def summarize_run(run_dir, run_root):
     stage2_dir = run_dir / "stage2"
     cfg = load_json(stage2_dir / "resolved_config.json")
     val = load_json(stage2_dir / "val_metrics.json")
@@ -95,9 +118,10 @@ def summarize_run(run_dir):
     if not label:
         label = VARIANT_LABELS.get(variant, variant)
     seed = cfg.get("seed", "")
+    run_label = run_dir.relative_to(run_root).as_posix()
 
     return {
-        "run": run_dir.name,
+        "run": run_label,
         "status": infer_status(stage2_dir),
         "variant": variant,
         "label": label,
@@ -221,7 +245,7 @@ def write_markdown(path, run_root, rows, scope, baseline_profile):
             "",
             "## 目录说明",
             "",
-            "每个实验都有独立目录：`<run>/stage2/` 保存 checkpoint、history、resolved config、validation 指标；`<run>/stage2/holdout/` 保存 holdout/test 指标和逐图结果。",
+            "每个实验都有独立目录：`seed_<seed>/<run>/stage2/` 保存 checkpoint、history、resolved config、validation 指标；`seed_<seed>/<run>/stage2/holdout/` 保存 holdout/test 指标和逐图结果。",
             "权重文件不建议推到 GitHub；用于论文和排查的 CSV/JSON/log 可以保留。",
             "",
         ]
@@ -237,10 +261,11 @@ def main():
         raise FileNotFoundError(f"Run root does not exist: {run_root}")
 
     rows = []
-    for run_dir in sorted(run_root.iterdir()):
+    for stage2_dir in sorted(run_root.glob("**/stage2")):
+        run_dir = stage2_dir.parent
         if not run_dir.is_dir() or not run_dir.name.startswith("811_"):
             continue
-        rows.append(summarize_run(run_dir))
+        rows.append(summarize_run(run_dir, run_root))
 
     rows = sorted(rows, key=sort_key)
     write_csv(run_root / "results_summary.csv", rows)

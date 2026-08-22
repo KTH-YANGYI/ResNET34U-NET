@@ -17,7 +17,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from src.datasets import PatchDataset, build_stage1_eval_transform, build_stage1_train_transform
 from src.losses import BCEDiceLoss
 from src.mining import build_stage1_replay_rows, save_stage1_replay_outputs
-from src.model import build_model
+from src.model import build_model_from_config
 from src.parallel import (
     barrier,
     broadcast_object,
@@ -326,10 +326,7 @@ def main():
     train_patch_count = len(base_train_rows)
     val_patch_count = len(val_rows)
 
-    model = build_model(
-        pretrained=bool(cfg.get("pretrained", True)),
-        allow_pretrained_fallback=bool(cfg.get("allow_pretrained_fallback", True)),
-    )
+    model = build_model_from_config(cfg)
     model.to(device)
 
     criterion = BCEDiceLoss(

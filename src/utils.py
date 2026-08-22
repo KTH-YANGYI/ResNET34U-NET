@@ -41,6 +41,41 @@ def set_seed(seed: int) -> None:
     torch.backends.cudnn.benchmark = False
 
 
+def configure_torch_backend(cfg) -> None:
+    import torch
+
+    if "cudnn_deterministic" in cfg:
+        torch.backends.cudnn.deterministic = bool(cfg["cudnn_deterministic"])
+
+    if "cudnn_benchmark" in cfg:
+        torch.backends.cudnn.benchmark = bool(cfg["cudnn_benchmark"])
+
+    if "allow_tf32" in cfg:
+        allow_tf32 = bool(cfg["allow_tf32"])
+        torch.backends.cuda.matmul.allow_tf32 = allow_tf32
+        torch.backends.cudnn.allow_tf32 = allow_tf32
+
+    sdp_keys = {
+        "flash": ("sdp_flash", "cuda_sdp_flash"),
+        "mem_efficient": ("sdp_mem_efficient", "cuda_sdp_mem_efficient"),
+        "math": ("sdp_math", "cuda_sdp_math"),
+    }
+    sdp_values = {}
+    for backend_name, aliases in sdp_keys.items():
+        for key in aliases:
+            if key in cfg:
+                sdp_values[backend_name] = bool(cfg[key])
+                break
+
+    if sdp_values and torch.cuda.is_available():
+        if "flash" in sdp_values:
+            torch.backends.cuda.enable_flash_sdp(sdp_values["flash"])
+        if "mem_efficient" in sdp_values:
+            torch.backends.cuda.enable_mem_efficient_sdp(sdp_values["mem_efficient"])
+        if "math" in sdp_values:
+            torch.backends.cuda.enable_math_sdp(sdp_values["math"])
+
+
 def seed_worker(worker_id: int) -> None: #开多个worker读取数据的时候，给每个worker单独设种子
     import numpy as np
     import torch

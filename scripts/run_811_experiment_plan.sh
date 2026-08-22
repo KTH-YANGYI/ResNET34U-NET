@@ -9,6 +9,10 @@ PLAN_ROOT="${PLAN_ROOT:-outputs/experiments/811_fixed_split}"
 SCOPE="${SCOPE:-phase1}"
 BASELINE_PROFILE="${BASELINE_PROFILE:-full}"
 WITH_HOLDOUT="${WITH_HOLDOUT:-1}"
+STAGE2_BATCH_640="${STAGE2_BATCH_640:-320}"
+STAGE2_BATCH_3840="${STAGE2_BATCH_3840:-16}"
+STAGE2_EVAL_BATCH_640="${STAGE2_EVAL_BATCH_640:-80}"
+STAGE2_EVAL_BATCH_3840="${STAGE2_EVAL_BATCH_3840:-1}"
 
 ROOT_ABS="$PROJECT_DIR/$PLAN_ROOT"
 CANONICAL_CONFIG="$PROJECT_DIR/configs/canonical_baseline.yaml"
@@ -299,9 +303,12 @@ stage2:
   stage1_load_strict: $strict
   auto_evaluate_after_train: false
   auto_evaluate_strict: false
+  batch_size_by_image_size:
+    640x640: $STAGE2_BATCH_640
+    3840x2160: $STAGE2_BATCH_3840
   eval_batch_size_by_image_size:
-    640x640: 80
-    3840x2160: 1
+    640x640: $STAGE2_EVAL_BATCH_640
+    3840x2160: $STAGE2_EVAL_BATCH_3840
   save_dir: $RUN_ROOT_REL/$run_name/stage2
 EOF
 
@@ -338,9 +345,12 @@ stage2:
   allow_pretrained_fallback: false
   auto_evaluate_after_train: false
   auto_evaluate_strict: false
+  batch_size_by_image_size:
+    640x640: $STAGE2_BATCH_640
+    3840x2160: $STAGE2_BATCH_3840
   eval_batch_size_by_image_size:
-    640x640: 80
-    3840x2160: 1
+    640x640: $STAGE2_EVAL_BATCH_640
+    3840x2160: $STAGE2_EVAL_BATCH_3840
   save_dir: $RUN_ROOT_REL/$run_name/stage2
 EOF
 }

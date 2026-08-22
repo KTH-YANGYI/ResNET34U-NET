@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
-#SBATCH --account=CHANGE_ME
+# Supply the allocation at submission time:
+# sbatch --account=<NAISS_PROJECT> scripts/alvis_train_a100.sbatch
 #SBATCH --partition=alvis
-#SBATCH --job-name=unet_a100
-#SBATCH --gpus-per-node=A100:4
+#SBATCH --job-name=unet_a100fat_template
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --gres=gpu:A100fat:4
 #SBATCH --time=0-12:00:00
-#SBATCH --output=slurm-%x_%j.out
-#SBATCH --error=slurm-%x_%j.err
+# Keep these paths in the existing submit directory; Slurm opens them before
+# the job body can create outputs/slurm/.
+#SBATCH --output=slurm-%x-%j.out
+#SBATCH --error=slurm-%x-%j.err
 
 set -euo pipefail
 
@@ -16,7 +22,7 @@ GPU_DEVICES="${CUDA_GPUS:-0,1,2,3}"
 EXTRA_ARGS="${EXTRA_ARGS:-}"
 
 cd "$PROJECT_DIR"
-mkdir -p outputs/logs
+mkdir -p outputs/logs outputs/slurm
 
 module purge
 module load "$PYTORCH_MODULE"

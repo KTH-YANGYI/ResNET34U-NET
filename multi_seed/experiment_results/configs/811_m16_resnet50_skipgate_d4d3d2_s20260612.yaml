@@ -1,0 +1,45 @@
+extends: ../../../configs/canonical_baseline.yaml
+name: 811_m16_resnet50_skipgate_d4d3d2_s20260612
+version: "2026-06-10"
+canonical: false
+
+common:
+  seed: 20260612
+
+stage1:
+  pretrained: true
+  allow_pretrained_fallback: true
+  model_variant: resnet50_skipgate_d4d3d2
+  skip_attention_levels: ["d4", "d3", "d2"]
+  skip_attention_gamma_init: 0.0
+  batch_size: 128
+  stage1_replay_batch_size: 32
+  save_dir: outputs/experiments/811_fixed_split/phase2_architecture_full_multiseed/811_m16_resnet50_skipgate_d4d3d2_s20260612/stage1
+
+stage2:
+  model_name: 811_m16_resnet50_skipgate_d4d3d2
+  model_variant: resnet50_skipgate_d4d3d2
+  pretrained: true
+  allow_pretrained_fallback: true
+  skip_attention_levels: ["d4", "d3", "d2"]
+  skip_attention_gamma_init: 0.0
+  stage1_checkpoint: "outputs/experiments/811_fixed_split/phase2_architecture_full_multiseed/811_m16_resnet50_skipgate_d4d3d2_s20260612/stage1/best_stage1.pt"
+  stage1_load_strict: true
+  auto_evaluate_after_train: false
+  auto_evaluate_strict: false
+  batch_size_by_image_size:
+    640x640: 160
+    3840x2160: 8
+  eval_batch_size_by_image_size:
+    640x640: 80
+    3840x2160: 1
+  normal_fp_loss_weight: 0.02
+  normal_fp_topk_ratio: 0.05
+  use_hard_normal_replay: true
+  stage2_hard_normal_ratio: 0.50
+  pos_weight: 1.25
+  dice_weight: 1.0
+  bce_weight: 1.0
+  weight_decay: 2.0e-4
+  early_stop_patience: 12
+  save_dir: outputs/experiments/811_fixed_split/phase2_architecture_full_multiseed/811_m16_resnet50_skipgate_d4d3d2_s20260612/stage2

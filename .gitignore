@@ -7,19 +7,61 @@ __pycache__/
 *.py[cod]
 wandb/
 .wandb/
+
+# Large local artifacts are kept for OneDrive delivery, not for Git history.
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.npy
+*.npz
+slurm-*.out
+slurm-*.err
+*.mp4
+*.mov
+*.MOV
+*.avi
+*.mkv
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
 项目完整详细说明.md
 项目数据流说明.md
 服务器说明.md
 readme2_en.md
 readme2_zh.md
 readme1.md
+
+# Generated outputs stay local. Only the small inventory/readme files at the
+# root of outputs/ is versioned; curated handoff results live in multi_seed/.
 outputs/*
-!outputs/**/
-!outputs/**/*.csv
-!outputs/**/*.json
-!outputs/**/*.log
-!outputs/**/*.out
-!outputs/**/*.err
+!outputs/README.md
+
+# Local delivery, compatibility links, caches, and frozen machine snapshots.
+/output/
+/tmp/
+/external/
+/archive/server_snapshots/
+/server_snapshots
+/realtime_video_crack_workflow
+/scale_calibration_tool_m16_selected
+/tools/scale_calibration_tool_m16_selected/
+/old_dataset_experiments_*/
+/experiment_logs/
+
+# GitHub keeps the multi-seed summary, portable run configs, aggregate M8
+# metrics, and reproduction code. Raw logs, per-image metadata, and checkpoints
+# stay in the local handoff package and on Alvis.
+/multi_seed/best_checkpoint/
+/multi_seed/experiment_results/logs/
+/multi_seed/experiment_results/811_m*/
+!/multi_seed/experiment_results/811_m8_tbn_selfattn_d4d3_s20260612/
+/multi_seed/experiment_results/811_m8_tbn_selfattn_d4d3_s20260612/stage2/val_per_image.csv
+/multi_seed/experiment_results/811_m8_tbn_selfattn_d4d3_s20260612/stage2/holdout/holdout_per_image.csv
+/multi_seed/experiment_results/811_m8_tbn_selfattn_d4d3_s20260612/stage2/holdout/inference_summary.csv
 scripts/export_model_arch_diagram.py
 scripts/export_model_arch_ppt_2d.py
 scripts/export_model_arch_ppt_single.py

@@ -1,0 +1,11 @@
+extends: ../../../configs/canonical_baseline.yaml
+name: 811_stage1_s20260610
+version: "2026-06-10"
+canonical: false
+
+common:
+  seed: 20260610
+
+stage1:
+  batch_size: 896
+  save_dir: outputs/experiments/811_fixed_split/stage1_s20260610/stage1

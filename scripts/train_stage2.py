@@ -46,7 +46,7 @@ from src.parallel import (
 )
 from src.samples import load_samples, split_samples
 from src.trainer import EarlyStopper, build_amp_grad_scaler, build_optimizer, build_scheduler, load_checkpoint, load_compatible_checkpoint, save_checkpoint, train_one_epoch, validate_stage2
-from src.utils import ensure_dir, load_stage_config, read_csv_rows, save_json, seed_worker, set_seed, write_csv_rows
+from src.utils import configure_torch_backend, ensure_dir, load_stage_config, read_csv_rows, save_json, seed_worker, set_seed, write_csv_rows
 from scripts.evaluate_val import evaluate_and_save_stage2
 
 
@@ -294,9 +294,19 @@ def build_stage2_train_loader(rows, cfg, device, seed=None, dist_context=None):
     )
 
 
+def eval_batch_size_by_image_size(cfg):
+    mapping = cfg.get("eval_batch_size_by_image_size", cfg.get("stage2_eval_batch_size_by_image_size", None))
+    if mapping is None:
+        mapping = cfg.get("batch_size_by_image_size", cfg.get("stage2_batch_size_by_image_size", {}))
+    if mapping is None:
+        return {}
+
+    return {str(key).strip(): int(value) for key, value in dict(mapping).items()}
+
+
 def build_stage2_val_loader(defect_val_rows, normal_val_rows, cfg, device, dist_context=None):
     image_size = resolve_stage2_image_size(cfg)
-    batch_size = local_batch_size(int(cfg.get("batch_size", 4)), dist_context)
+    batch_size = int(cfg.get("eval_batch_size", cfg.get("stage2_eval_batch_size", cfg.get("batch_size", 4))))
     num_workers = int(cfg.get("num_workers", 8))
     seed = int(cfg.get("seed", 42))
 
@@ -319,12 +329,11 @@ def build_stage2_val_loader(defect_val_rows, normal_val_rows, cfg, device, dist_
     persistent_workers = num_workers > 0
 
     if stage2_uses_native_size(cfg):
-        batch_size_map = local_batch_size_map(cfg.get("batch_size_by_image_size", {}), dist_context)
         batch_sampler = build_same_size_batch_sampler(
             rows=rows,
             cfg=cfg,
             default_batch_size=batch_size,
-            batch_size_by_image_size=batch_size_map,
+            batch_size_by_image_size=eval_batch_size_by_image_size(cfg),
             shuffle=False,
             seed=seed,
         )
@@ -489,6 +498,7 @@ def main():
     dist_context = init_distributed(cfg)
 
     set_seed(int(cfg.get("seed", 42)))
+    configure_torch_backend(cfg)
 
     device = build_device(cfg, dist_context)
 
