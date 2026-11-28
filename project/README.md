@@ -1,6 +1,6 @@
 # Contact-wire crack segmentation
 
-This branch contains the code and recorded results for Yifei's three-stage study. It starts from Yi Yang's archived M4, a ResNet34 U-Net with skip gates at d4 and d3. The `src/` directories retain the model, dataset, loss and metric modules used by each stage. Each stage has a `requirements.txt` and keeps the directory layout used for the runs.
+This branch contains the code and recorded results for three-stage study. It starts from archived M4, a ResNet34 U-Net with skip gates at d4 and d3. The `src/` directories retain the model, dataset, loss and metric modules used by each stage. Each stage has a `requirements.txt` and keeps the directory layout used for the runs.
 
 | Stage | Code | Recorded results |
 | --- | --- | --- |
