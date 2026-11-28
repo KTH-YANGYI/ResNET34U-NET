@@ -1,0 +1,10 @@
+model_name: 811_m4_skip_d4d3
+model_variant: skipgate_d4d3
+pretrained: false
+allow_pretrained_fallback: false
+use_imagenet_normalize: true
+skip_attention_levels: [d4, d3]
+skip_attention_gamma_init: 0.0
+threshold: 0.90
+min_area: 0
+device: cpu

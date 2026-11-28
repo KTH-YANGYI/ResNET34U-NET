@@ -1,0 +1,16 @@
+{
+  "reviewed_frames": 127,
+  "specimens": 21,
+  "flagged_frames": 3,
+  "crack_frames": 68,
+  "normal_frames": 59,
+  "mean_crack_dice": 0.5672150970102382,
+  "mean_crack_iou": 0.5088752583376442,
+  "normal_frames_with_prediction": 7,
+  "normal_frame_false_positive_rate": 0.11864406779661017,
+  "threshold": 0.9,
+  "min_area": 0,
+  "max_side": 0,
+  "checkpoint_sha256": "fd9b3847727e76a906205deb3cba778680a32169e09dc5cc7cbc2e18f5e3dd71",
+  "submission_revision": 147
+}

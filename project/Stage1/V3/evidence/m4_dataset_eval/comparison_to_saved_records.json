@@ -1,0 +1,52 @@
+{
+  "checkpoint_sha256": "fd9b3847727e76a906205deb3cba778680a32169e09dc5cc7cbc2e18f5e3dd71",
+  "val_reference_file": "project\\V2\\reference\\m4_val_metrics.json",
+  "val_local_file": "project\\V2\\outputs\\m4_dataset_eval\\val\\metrics.json",
+  "val": {
+    "defect_dice": {
+      "saved": 0.6429801604345335,
+      "local": 0.6417902980370721,
+      "difference": -0.0011898623974614386
+    },
+    "defect_iou": {
+      "saved": 0.5249188380727614,
+      "local": 0.5236627895228085,
+      "difference": -0.0012560485499528706
+    },
+    "defect_image_recall": {
+      "saved": 0.9148936170212766,
+      "local": 0.9148936170212766,
+      "difference": 0.0
+    },
+    "normal_fpr": {
+      "saved": 0.14705882352941177,
+      "local": 0.14705882352941177,
+      "difference": 0.0
+    }
+  },
+  "test_reference_file": "project\\V2\\reference\\m4_holdout_metrics.json",
+  "test_local_file": "project\\V2\\outputs\\m4_dataset_eval\\test\\metrics.json",
+  "test": {
+    "defect_dice": {
+      "saved": 0.6167084969213188,
+      "local": 0.5973934897098244,
+      "difference": -0.019315007211494373
+    },
+    "defect_iou": {
+      "saved": 0.5041705631658036,
+      "local": 0.4913767268499369,
+      "difference": -0.012793836315866669
+    },
+    "defect_image_recall": {
+      "saved": 0.8666666666666667,
+      "local": 0.8444444444444444,
+      "difference": -0.022222222222222254
+    },
+    "normal_fpr": {
+      "saved": 0.0,
+      "local": 0.05714285714285714,
+      "difference": 0.05714285714285714
+    }
+  },
+  "interpretation": "val local uses all 81 labeled rows and is close to saved val record; saved holdout record has normal_count=0, so its normal_fpr cannot be compared with local test normal_fpr. Differences are reported rather than hidden."
+}

@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "video_count": 118,
+  "completed_video_count": 118,
+  "selected_frame_count": 458,
+  "saved_visual_frame_count": 120,
+  "videos_with_any_positive_frame": 20,
+  "mean_video_positive_frame_fraction": 0.049529190207156314,
+  "max_probability_across_videos": 0.9995442032814026,
+  "max_foreground_pixels_across_videos": 2099,
+  "total_elapsed_sec": 652.011,
+  "frame_stride": 300,
+  "max_side": 512,
+  "threshold": 0.9,
+  "note": "This is an unlabeled-video stability observation; it is not Dice/IoU."
+}

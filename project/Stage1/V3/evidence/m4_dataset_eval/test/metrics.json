@@ -1,0 +1,14 @@
+{
+  "defect_count": 45,
+  "normal_count": 35,
+  "defect_dice": 0.5973934897098244,
+  "defect_iou": 0.4913767268499369,
+  "defect_image_recall": 0.8444444444444444,
+  "normal_fpr": 0.05714285714285714,
+  "normal_fp_count": 2,
+  "pixel_f1_labeled_micro": 0.670989382049887,
+  "component_f1_3px": 0.665710277376944,
+  "boundary_f1_3px": 0.47618034001795156,
+  "threshold": 0.9,
+  "min_area": 0
+}

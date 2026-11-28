@@ -1,0 +1,22 @@
+{
+  "source_revision": 16,
+  "decided_frames": 16,
+  "flagged_frames": 0,
+  "specimens_by_split": {
+    "train": [],
+    "val": [],
+    "test": [
+      "A_19",
+      "A_23",
+      "B_08",
+      "B_17"
+    ]
+  },
+  "rows_by_split": {
+    "train": 0,
+    "val": 0,
+    "test": 16
+  },
+  "annotation_source": "project\\Stage2\\V1\\annotation\\independent_review\\annotation_store\\submitted.json",
+  "output_dir": "project\\Stage3\\V1\\outputs\\independent_review_r16\\data"
+}

@@ -1,0 +1,9 @@
+# Local Python dependencies for this project.
+# On Alvis, prefer the module stack documented in README.md.
+torch
+torchvision
+numpy
+Pillow
+PyYAML>=6.0
+tqdm
+scipy

@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "manifest": "project\\Stage3\\V1\\outputs\\reviewed_r147_specimen_pilot\\data_grouped\\manifest_train_val.csv",
+  "checkpoint": "project\\Stage3\\V1\\models\\m4_base_stage2.pt",
+  "epochs": 5,
+  "unfreeze": "decoder",
+  "train_rows": 101,
+  "val_rows": 15,
+  "best_val_loss": 0.5291983932256699,
+  "trainable_parameter_tensors": 39
+}

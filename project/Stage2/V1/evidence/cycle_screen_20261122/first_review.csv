@@ -1,0 +1,13 @@
+﻿specimen,view,capture_set,video,fps,period_seconds,repeat_correlation,image,frame_index,time_seconds,cycle_offset_from_reference,adjustment_frames,pose_distance,side_score,width,height,review
+A_01,view1,prior_calibration,source/2/vedio/prior_calibration/A_01/view1.mp4,30.0,4.2,0.673,frames/prior_calibration_A_01_view1_f0000570.jpg,570,19.0,2,-3,0.0188,0.724,1080,1920,side_visible_on_preview
+A_01,view2,prior_calibration,source/2/vedio/prior_calibration/A_01/view2.mp4,30.0,4.199,0.781,frames/prior_calibration_A_01_view2_f0000510.jpg,510,17.0,2,0,0.0123,0.614,1080,1920,side_visible_on_preview
+A_04,view1,prior_calibration,source/2/vedio/prior_calibration/A_04/view1.mp4,30.0,4.2,0.75,frames/prior_calibration_A_04_view1_f0000561.jpg,561,18.7,2,0,0.0194,0.714,1080,1920,side_visible_on_preview
+A_04,view2,prior_calibration,source/2/vedio/prior_calibration/A_04/view2.mp4,30.0,4.204,0.771,frames/prior_calibration_A_04_view2_f0000630.jpg,630,21.0,2,0,0.011,0.47,1080,1920,side_visible_on_preview
+A_24,view1,prior_prediction_exposed,source/2/vedio/prior_prediction_exposed/A_24/view1.mp4,30.0,4.197,0.732,frames/prior_prediction_exposed_A_24_view1_f0000579.jpg,579,19.3,2,0,0.0083,0.723,1080,1920,side_visible_on_preview
+A_24,view2,prior_prediction_exposed,source/2/vedio/prior_prediction_exposed/A_24/view2.mp4,30.0,4.2,0.802,frames/prior_prediction_exposed_A_24_view2_f0000648.jpg,648,21.6,3,3,0.0169,0.527,1080,1920,side_visible_on_preview
+B_03,view1,prior_calibration,source/2/vedio/prior_calibration/B_03/view1.mp4,30.0,4.192,0.853,frames/prior_calibration_B_03_view1_f0000840.jpg,840,28.0,4,-3,0.0208,0.708,1080,1920,side_visible_on_preview
+B_03,view2,prior_calibration,source/2/vedio/prior_calibration/B_03/view2.mp4,30.0,4.188,0.876,frames/prior_calibration_B_03_view2_f0000810.jpg,810,27.0,4,-3,0.029,0.563,1080,1920,side_visible_on_preview
+B_20,view1,prior_calibration,source/2/vedio/prior_calibration/B_20/view1.mp4,30.0,4.162,0.767,frames/prior_calibration_B_20_view1_f0000699.jpg,699,23.3,3,0,0.0267,0.652,1080,1920,side_visible_on_preview
+B_20,view2,prior_calibration,source/2/vedio/prior_calibration/B_20/view2.mp4,30.0,4.145,0.746,frames/prior_calibration_B_20_view2_f0000645.jpg,645,21.5,1,0,0.0108,0.577,1080,1920,side_visible_on_preview
+B_24,view1,prior_calibration,source/2/vedio/prior_calibration/B_24/view1.mp4,30.0,4.196,0.876,frames/prior_calibration_B_24_view1_f0000804.jpg,804,26.8,3,-3,0.0119,0.658,1080,1920,side_visible_on_preview
+B_24,view2,prior_calibration,source/2/vedio/prior_calibration/B_24/view2.mp4,30.0,4.187,0.898,frames/prior_calibration_B_24_view2_f0000627.jpg,627,20.9,2,0,0.0145,0.617,1080,1920,side_visible_on_preview

@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "manifest": "project\\Stage3\\V1\\outputs\\independent_review_r16\\data\\manifest_test.csv",
+  "rows": 16,
+  "specimens": [
+    "A_19",
+    "A_23",
+    "B_08",
+    "B_17"
+  ],
+  "threshold": 0.9,
+  "min_area": 0,
+  "max_side": 0,
+  "device": "cuda",
+  "baseline_checkpoint": "project\\Stage2\\V1\\models\\m4_best_stage2.pt",
+  "baseline_sha256": "fd9b3847727e76a906205deb3cba778680a32169e09dc5cc7cbc2e18f5e3dd71",
+  "fine_tuned_checkpoint": "project\\Stage3\\V1\\outputs\\reviewed_r147_specimen_pilot\\training_grouped_decoder_5ep\\best_stage3.pt",
+  "fine_tuned_sha256": "ad38aa22a70c4b920d6c6e5978d3adbc46ecc0d878a587e3bfc4c6fa8d32eb19",
+  "crack_frames": 8,
+  "normal_frames": 8,
+  "original_m4_mean_crack_dice": 0.4183281836215019,
+  "fine_tuned_mean_crack_dice": 0.7462054099788533,
+  "original_m4_mean_crack_iou": 0.3143667262188552,
+  "fine_tuned_mean_crack_iou": 0.6036671214384601,
+  "original_m4_normal_frame_fpr": 0.0,
+  "fine_tuned_normal_frame_fpr": 0.0,
+  "annotation_mode": "independent",
+  "note": "The annotation page served original frames without M4 proposals."
+}

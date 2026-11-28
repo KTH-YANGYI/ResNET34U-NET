@@ -1,0 +1,41 @@
+{
+  "source_revision": 147,
+  "decided_frames": 127,
+  "flagged_frames": 3,
+  "specimens_by_split": {
+    "train": [
+      "A_01",
+      "A_02",
+      "A_03",
+      "A_04",
+      "A_05",
+      "A_06",
+      "A_08",
+      "A_09",
+      "A_11",
+      "A_12",
+      "A_14",
+      "A_15",
+      "A_16",
+      "A_17",
+      "B_03"
+    ],
+    "val": [
+      "A_10",
+      "A_13",
+      "B_20"
+    ],
+    "test": [
+      "A_07",
+      "A_24",
+      "B_24"
+    ]
+  },
+  "rows_by_split": {
+    "train": 101,
+    "val": 15,
+    "test": 11
+  },
+  "annotation_source": "project\\Stage2\\V1\\outputs\\working_snapshot_r147_input.json",
+  "output_dir": "project\\Stage3\\V1\\outputs\\reviewed_r147_specimen_pilot\\data_grouped"
+}
