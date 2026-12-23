@@ -1,0 +1,537 @@
+{
+  "threshold": 0.9,
+  "max_side": 512,
+  "calibration_frames": 262,
+  "new_test_frames": 143,
+  "yang_test_frames": 80,
+  "model_sizes_mb": {
+    "original_m4_fp32": 117.43,
+    "finetuned_m4_fp32": 117.43,
+    "finetuned_m4_int8_minmax": 29.7,
+    "finetuned_m4_int8_entropy": 29.7
+  },
+  "checkpoints": {
+    "orig_sha256": "fd9b3847727e76a906205deb3cba778680a32169e09dc5cc7cbc2e18f5e3dd71",
+    "tuned_sha256": "9e0208ddb06015085182348af0bc9a02005ea37bf790bdd758e233e428436dad"
+  },
+  "new_independent_test_143": {
+    "original_m4_fp32": {
+      "total": 143,
+      "crack_count": 75,
+      "normal_count": 68,
+      "defect_dice": 0.0117,
+      "defect_iou": 0.0066,
+      "defect_image_recall": 0.0667,
+      "defect_detected": "5/75",
+      "normal_fpr": 0.0,
+      "normal_fp_frames": "0/68",
+      "normal_retained_pixels": 0,
+      "latency_p50_ms": 156.13,
+      "latency_p95_ms": 156.67,
+      "by_group": {
+        "A": {
+          "total": 71,
+          "crack_count": 42,
+          "normal_count": 29,
+          "defect_dice": 0.0046,
+          "defect_iou": 0.0026,
+          "defect_image_recall": 0.0238,
+          "defect_detected": "1/42",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/29",
+          "normal_retained_pixels": 0
+        },
+        "B": {
+          "total": 72,
+          "crack_count": 33,
+          "normal_count": 39,
+          "defect_dice": 0.0207,
+          "defect_iou": 0.0117,
+          "defect_image_recall": 0.1212,
+          "defect_detected": "4/33",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/39",
+          "normal_retained_pixels": 0
+        }
+      },
+      "geometry_errors": {
+        "area_px": {
+          "n": 75,
+          "mae": 9751.55,
+          "median_are_pct": 100.0,
+          "q1_are_pct": 100.0,
+          "q3_are_pct": 100.0
+        },
+        "max_span_px": {
+          "n": 75,
+          "mae": 113.08,
+          "median_are_pct": 100.0,
+          "q1_are_pct": 100.0,
+          "q3_are_pct": 100.0
+        },
+        "skeleton_length_px": {
+          "n": 75,
+          "mae": 214.32,
+          "median_are_pct": 100.0,
+          "q1_are_pct": 100.0,
+          "q3_are_pct": 100.0
+        },
+        "mean_width_px": {
+          "n": 75,
+          "mae": 30.12,
+          "median_are_pct": 100.0,
+          "q1_are_pct": 100.0,
+          "q3_are_pct": 100.0
+        },
+        "max_width_px": {
+          "n": 75,
+          "mae": 47.39,
+          "median_are_pct": 100.0,
+          "q1_are_pct": 100.0,
+          "q3_are_pct": 100.0
+        }
+      }
+    },
+    "finetuned_m4_fp32": {
+      "total": 143,
+      "crack_count": 75,
+      "normal_count": 68,
+      "defect_dice": 0.5738,
+      "defect_iou": 0.4616,
+      "defect_image_recall": 0.8133,
+      "defect_detected": "61/75",
+      "normal_fpr": 0.0,
+      "normal_fp_frames": "0/68",
+      "normal_retained_pixels": 0,
+      "latency_p50_ms": 155.75,
+      "latency_p95_ms": 156.07,
+      "by_group": {
+        "A": {
+          "total": 71,
+          "crack_count": 42,
+          "normal_count": 29,
+          "defect_dice": 0.5284,
+          "defect_iou": 0.4203,
+          "defect_image_recall": 0.7857,
+          "defect_detected": "33/42",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/29",
+          "normal_retained_pixels": 0
+        },
+        "B": {
+          "total": 72,
+          "crack_count": 33,
+          "normal_count": 39,
+          "defect_dice": 0.6315,
+          "defect_iou": 0.5142,
+          "defect_image_recall": 0.8485,
+          "defect_detected": "28/33",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/39",
+          "normal_retained_pixels": 0
+        }
+      },
+      "geometry_errors": {
+        "area_px": {
+          "n": 75,
+          "mae": 1677.49,
+          "median_are_pct": 34.47,
+          "q1_are_pct": 14.04,
+          "q3_are_pct": 90.7
+        },
+        "max_span_px": {
+          "n": 75,
+          "mae": 25.67,
+          "median_are_pct": 15.09,
+          "q1_are_pct": 8.75,
+          "q3_are_pct": 38.81
+        },
+        "skeleton_length_px": {
+          "n": 75,
+          "mae": 126.35,
+          "median_are_pct": 42.59,
+          "q1_are_pct": 24.01,
+          "q3_are_pct": 100.0
+        },
+        "mean_width_px": {
+          "n": 75,
+          "mae": 10.47,
+          "median_are_pct": 36.28,
+          "q1_are_pct": 22.58,
+          "q3_are_pct": 100.0
+        },
+        "max_width_px": {
+          "n": 75,
+          "mae": 13.04,
+          "median_are_pct": 36.23,
+          "q1_are_pct": 15.25,
+          "q3_are_pct": 94.28
+        }
+      }
+    },
+    "finetuned_m4_int8_minmax": {
+      "total": 143,
+      "crack_count": 75,
+      "normal_count": 68,
+      "defect_dice": 0.5656,
+      "defect_iou": 0.4571,
+      "defect_image_recall": 0.8133,
+      "defect_detected": "61/75",
+      "normal_fpr": 0.0,
+      "normal_fp_frames": "0/68",
+      "normal_retained_pixels": 0,
+      "latency_p50_ms": 45.14,
+      "latency_p95_ms": 45.28,
+      "by_group": {
+        "A": {
+          "total": 71,
+          "crack_count": 42,
+          "normal_count": 29,
+          "defect_dice": 0.5087,
+          "defect_iou": 0.4035,
+          "defect_image_recall": 0.7857,
+          "defect_detected": "33/42",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/29",
+          "normal_retained_pixels": 0
+        },
+        "B": {
+          "total": 72,
+          "crack_count": 33,
+          "normal_count": 39,
+          "defect_dice": 0.638,
+          "defect_iou": 0.5253,
+          "defect_image_recall": 0.8485,
+          "defect_detected": "28/33",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/39",
+          "normal_retained_pixels": 0
+        }
+      },
+      "geometry_errors": {
+        "area_px": {
+          "n": 75,
+          "mae": 1787.16,
+          "median_are_pct": 34.16,
+          "q1_are_pct": 13.04,
+          "q3_are_pct": 76.07
+        },
+        "max_span_px": {
+          "n": 75,
+          "mae": 27.32,
+          "median_are_pct": 18.26,
+          "q1_are_pct": 8.3,
+          "q3_are_pct": 44.11
+        },
+        "skeleton_length_px": {
+          "n": 75,
+          "mae": 139.55,
+          "median_are_pct": 52.92,
+          "q1_are_pct": 21.13,
+          "q3_are_pct": 100.0
+        },
+        "mean_width_px": {
+          "n": 75,
+          "mae": 9.69,
+          "median_are_pct": 28.44,
+          "q1_are_pct": 13.44,
+          "q3_are_pct": 100.0
+        },
+        "max_width_px": {
+          "n": 75,
+          "mae": 11.78,
+          "median_are_pct": 29.35,
+          "q1_are_pct": 13.96,
+          "q3_are_pct": 70.14
+        }
+      }
+    },
+    "finetuned_m4_int8_entropy": {
+      "total": 143,
+      "crack_count": 75,
+      "normal_count": 68,
+      "defect_dice": 0.5656,
+      "defect_iou": 0.4571,
+      "defect_image_recall": 0.8133,
+      "defect_detected": "61/75",
+      "normal_fpr": 0.0,
+      "normal_fp_frames": "0/68",
+      "normal_retained_pixels": 0,
+      "latency_p50_ms": 45.17,
+      "latency_p95_ms": 45.31,
+      "by_group": {
+        "A": {
+          "total": 71,
+          "crack_count": 42,
+          "normal_count": 29,
+          "defect_dice": 0.5087,
+          "defect_iou": 0.4035,
+          "defect_image_recall": 0.7857,
+          "defect_detected": "33/42",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/29",
+          "normal_retained_pixels": 0
+        },
+        "B": {
+          "total": 72,
+          "crack_count": 33,
+          "normal_count": 39,
+          "defect_dice": 0.638,
+          "defect_iou": 0.5253,
+          "defect_image_recall": 0.8485,
+          "defect_detected": "28/33",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/39",
+          "normal_retained_pixels": 0
+        }
+      },
+      "geometry_errors": {
+        "area_px": {
+          "n": 75,
+          "mae": 1787.16,
+          "median_are_pct": 34.16,
+          "q1_are_pct": 13.04,
+          "q3_are_pct": 76.07
+        },
+        "max_span_px": {
+          "n": 75,
+          "mae": 27.32,
+          "median_are_pct": 18.26,
+          "q1_are_pct": 8.3,
+          "q3_are_pct": 44.11
+        },
+        "skeleton_length_px": {
+          "n": 75,
+          "mae": 139.55,
+          "median_are_pct": 52.92,
+          "q1_are_pct": 21.13,
+          "q3_are_pct": 100.0
+        },
+        "mean_width_px": {
+          "n": 75,
+          "mae": 9.69,
+          "median_are_pct": 28.44,
+          "q1_are_pct": 13.44,
+          "q3_are_pct": 100.0
+        },
+        "max_width_px": {
+          "n": 75,
+          "mae": 11.78,
+          "median_are_pct": 29.35,
+          "q1_are_pct": 13.96,
+          "q3_are_pct": 70.14
+        }
+      }
+    }
+  },
+  "yang_old_test_80": {
+    "original_m4_fp32": {
+      "total": 80,
+      "crack_count": 45,
+      "normal_count": 35,
+      "defect_dice": 0.3115,
+      "defect_iou": 0.2356,
+      "defect_image_recall": 0.6667,
+      "defect_detected": "30/45",
+      "normal_fpr": 0.0,
+      "normal_fp_frames": "0/35",
+      "normal_retained_pixels": 0,
+      "latency_p50_ms": 156.18,
+      "latency_p95_ms": 272.79,
+      "by_group": {
+        "camera": {
+          "total": 19,
+          "crack_count": 15,
+          "normal_count": 4,
+          "defect_dice": 0.5028,
+          "defect_iou": 0.4016,
+          "defect_image_recall": 0.8667,
+          "defect_detected": "13/15",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/4",
+          "normal_retained_pixels": 0
+        },
+        "dphone": {
+          "total": 47,
+          "crack_count": 20,
+          "normal_count": 27,
+          "defect_dice": 0.1637,
+          "defect_iou": 0.1098,
+          "defect_image_recall": 0.55,
+          "defect_detected": "11/20",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/27",
+          "normal_retained_pixels": 0
+        },
+        "phone": {
+          "total": 14,
+          "crack_count": 10,
+          "normal_count": 4,
+          "defect_dice": 0.3204,
+          "defect_iou": 0.2381,
+          "defect_image_recall": 0.6,
+          "defect_detected": "6/10",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/4",
+          "normal_retained_pixels": 0
+        }
+      }
+    },
+    "finetuned_m4_fp32": {
+      "total": 80,
+      "crack_count": 45,
+      "normal_count": 35,
+      "defect_dice": 0.5379,
+      "defect_iou": 0.4305,
+      "defect_image_recall": 0.8444,
+      "defect_detected": "38/45",
+      "normal_fpr": 0.0,
+      "normal_fp_frames": "0/35",
+      "normal_retained_pixels": 0,
+      "latency_p50_ms": 156.22,
+      "latency_p95_ms": 271.76,
+      "by_group": {
+        "camera": {
+          "total": 19,
+          "crack_count": 15,
+          "normal_count": 4,
+          "defect_dice": 0.6387,
+          "defect_iou": 0.5307,
+          "defect_image_recall": 0.9333,
+          "defect_detected": "14/15",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/4",
+          "normal_retained_pixels": 0
+        },
+        "dphone": {
+          "total": 47,
+          "crack_count": 20,
+          "normal_count": 27,
+          "defect_dice": 0.4361,
+          "defect_iou": 0.3328,
+          "defect_image_recall": 0.8,
+          "defect_detected": "16/20",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/27",
+          "normal_retained_pixels": 0
+        },
+        "phone": {
+          "total": 14,
+          "crack_count": 10,
+          "normal_count": 4,
+          "defect_dice": 0.5901,
+          "defect_iou": 0.4757,
+          "defect_image_recall": 0.8,
+          "defect_detected": "8/10",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/4",
+          "normal_retained_pixels": 0
+        }
+      }
+    },
+    "finetuned_m4_int8_minmax": {
+      "total": 80,
+      "crack_count": 45,
+      "normal_count": 35,
+      "defect_dice": 0.5213,
+      "defect_iou": 0.417,
+      "defect_image_recall": 0.8222,
+      "defect_detected": "37/45",
+      "normal_fpr": 0.0,
+      "normal_fp_frames": "0/35",
+      "normal_retained_pixels": 0,
+      "latency_p50_ms": 45.46,
+      "latency_p95_ms": 78.69,
+      "by_group": {
+        "camera": {
+          "total": 19,
+          "crack_count": 15,
+          "normal_count": 4,
+          "defect_dice": 0.6305,
+          "defect_iou": 0.521,
+          "defect_image_recall": 0.9333,
+          "defect_detected": "14/15",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/4",
+          "normal_retained_pixels": 0
+        },
+        "dphone": {
+          "total": 47,
+          "crack_count": 20,
+          "normal_count": 27,
+          "defect_dice": 0.4088,
+          "defect_iou": 0.3131,
+          "defect_image_recall": 0.75,
+          "defect_detected": "15/20",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/27",
+          "normal_retained_pixels": 0
+        },
+        "phone": {
+          "total": 14,
+          "crack_count": 10,
+          "normal_count": 4,
+          "defect_dice": 0.5824,
+          "defect_iou": 0.4686,
+          "defect_image_recall": 0.8,
+          "defect_detected": "8/10",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/4",
+          "normal_retained_pixels": 0
+        }
+      }
+    },
+    "finetuned_m4_int8_entropy": {
+      "total": 80,
+      "crack_count": 45,
+      "normal_count": 35,
+      "defect_dice": 0.5213,
+      "defect_iou": 0.417,
+      "defect_image_recall": 0.8222,
+      "defect_detected": "37/45",
+      "normal_fpr": 0.0,
+      "normal_fp_frames": "0/35",
+      "normal_retained_pixels": 0,
+      "latency_p50_ms": 45.44,
+      "latency_p95_ms": 78.86,
+      "by_group": {
+        "camera": {
+          "total": 19,
+          "crack_count": 15,
+          "normal_count": 4,
+          "defect_dice": 0.6305,
+          "defect_iou": 0.521,
+          "defect_image_recall": 0.9333,
+          "defect_detected": "14/15",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/4",
+          "normal_retained_pixels": 0
+        },
+        "dphone": {
+          "total": 47,
+          "crack_count": 20,
+          "normal_count": 27,
+          "defect_dice": 0.4088,
+          "defect_iou": 0.3131,
+          "defect_image_recall": 0.75,
+          "defect_detected": "15/20",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/27",
+          "normal_retained_pixels": 0
+        },
+        "phone": {
+          "total": 14,
+          "crack_count": 10,
+          "normal_count": 4,
+          "defect_dice": 0.5824,
+          "defect_iou": 0.4686,
+          "defect_image_recall": 0.8,
+          "defect_detected": "8/10",
+          "normal_fpr": 0.0,
+          "normal_fp_frames": "0/4",
+          "normal_retained_pixels": 0
+        }
+      }
+    }
+  }
+}

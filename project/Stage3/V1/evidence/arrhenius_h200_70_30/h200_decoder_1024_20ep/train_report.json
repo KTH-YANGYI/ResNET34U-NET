@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GH200 120GB",
+  "unfreeze": "decoder",
+  "max_side": 1024,
+  "batch_size": 8,
+  "epochs": 20,
+  "seed": 20261223,
+  "train_frames": 262,
+  "val_frames": 62,
+  "best_epoch": 19,
+  "best_val_score_s": 0.6641,
+  "total_time_sec": 62.0
+}
