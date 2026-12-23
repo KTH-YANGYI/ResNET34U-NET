@@ -364,6 +364,8 @@ def main() -> None:
     p.add_argument("--threshold", type=float, default=0.90)
     p.add_argument("--threads", type=int, default=4)
     p.add_argument("--reuse-onnx", action="store_true", help="Reuse existing exported/quantized ONNX files if present")
+    p.add_argument("--reuse-onnx-dir", type=Path, default=None, help="Directory containing pre-exported FP32/INT8 ONNX files to reuse")
+    p.add_argument("--skip-entropy", action="store_true", help="Skip entropy INT8 variant when identical to minmax")
     args = p.parse_args()
 
     out_dir = args.output_dir.resolve()
@@ -375,14 +377,16 @@ def main() -> None:
 
     assert {r["specimen"] for r in train_rows}.isdisjoint({r["specimen"] for r in test_new_rows}), "Train/test specimen overlap!"
 
-    orig_onnx = out_dir / "original_m4_fp32.onnx"
-    tuned_onnx = out_dir / "finetuned_m4_fp32.onnx"
-    tuned_prep = out_dir / "finetuned_m4_prep.onnx"
-    int8_minmax = out_dir / "finetuned_m4_int8_minmax.onnx"
-    int8_entropy = out_dir / "finetuned_m4_int8_entropy.onnx"
+    onnx_dir = args.reuse_onnx_dir.resolve() if args.reuse_onnx_dir else out_dir
+    orig_onnx = onnx_dir / "original_m4_fp32.onnx"
+    tuned_onnx = onnx_dir / "finetuned_m4_fp32.onnx"
+    tuned_prep = onnx_dir / "finetuned_m4_prep.onnx"
+    int8_minmax = onnx_dir / "finetuned_m4_int8_minmax.onnx"
+    int8_entropy = onnx_dir / "finetuned_m4_int8_entropy.onnx"
 
-    if args.reuse_onnx and all(p.is_file() for p in (orig_onnx, tuned_onnx, int8_minmax, int8_entropy)):
-        print("[1-2/4] Reusing existing ONNX FP32 and Static INT8 models ...", flush=True)
+    req_onnx = (orig_onnx, tuned_onnx, int8_minmax) if args.skip_entropy else (orig_onnx, tuned_onnx, int8_minmax, int8_entropy)
+    if (args.reuse_onnx or args.reuse_onnx_dir) and all(p.is_file() for p in req_onnx):
+        print(f"[1-2/4] Reusing existing ONNX FP32 and Static INT8 models from {onnx_dir} ...", flush=True)
     else:
         print("[1/4] Exporting Original M4 and Fine-tuned M4 to ONNX FP32 ...", flush=True)
         export_to_onnx(args.orig_ckpt, orig_onnx)
@@ -417,8 +421,9 @@ def main() -> None:
         "original_m4_fp32": orig_onnx,
         "finetuned_m4_fp32": tuned_onnx,
         "finetuned_m4_int8_minmax": int8_minmax,
-        "finetuned_m4_int8_entropy": int8_entropy,
     }
+    if not args.skip_entropy:
+        models["finetuned_m4_int8_entropy"] = int8_entropy
     report = {
         "threshold": args.threshold,
         "max_side": args.max_side,
