@@ -3,7 +3,7 @@
 Upgrades over laptop baseline:
 - Aspect-ratio-preserving high-resolution training (default max_side=1024 -> 576x1024 for 1080x1920)
 - Optional native/high-res BF16 mixed precision on H200
-- Supports both decoder-only and full-parameter (layered LR: encoder 0.1x, decoder 1.0x) fine-tuning
+- Supports both decoder-only and full-parameter (layered LR: encoder 0.2x, decoder 1.0x) fine-tuning
 - Selects best checkpoint using Yang Yi's thesis validation score:
     S_val = defect_dice - 2.0 * max(0, normal_fpr - 0.10)
 - Portable relative-path manifests (works identically on Windows & Linux)
