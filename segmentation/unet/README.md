@@ -69,6 +69,5 @@ multi-seed ranking.
 
 ```text
 README.md
-项目文件总说明.md
 multi_seed/README.md
 ```

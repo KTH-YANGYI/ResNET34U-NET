@@ -25,7 +25,6 @@ archive/                historical snapshots and frozen reference material
 
 For quick orientation:
 
-- Full Chinese file guide: `项目文件总说明.md`
 - UNet workflow: `segmentation/unet/README.md`
 - DINO workflow: `segmentation/dino/README.md`
 - Shared post-processing and geometry: `segmentation/shared/README.md`
@@ -123,12 +122,6 @@ The shell launchers have been cleaned up. The maintained entrypoints are:
 | `scripts/run_dinov3_tile_batch_tune_811.sh` | DINO tile batch probe and training workflow. |
 | `scripts/alvis_probe.sh` | Alvis environment and GPU diagnostic script. |
 | `scripts/alvis_train_a100.sbatch` | Single-node 4x A100fat Slurm template. |
-
-For a complete Chinese description of each project file, see:
-
-```text
-项目文件总说明.md
-```
 
 Generated outputs and checkpoints are intentionally not versioned. The
 `multi_seed/` directory is the small, reviewable GitHub-facing results package.
